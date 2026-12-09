@@ -1,5 +1,5 @@
 #!/bin/bash
-# installe docker + docker-compose (dépôt officiel) - Debian 12
+# install docker + docker-compose (Debian 12)
 set -e
 
 [ "$(id -u)" -eq 0 ] || { echo "à lancer en root : sudo ./install_docker.sh"; exit 1; }
@@ -16,7 +16,7 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.
 apt-get update
 apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
-# le plugin s'appelle "docker compose", on ajoute aussi la commande "docker-compose"
+# alias docker-compose (le plugin s'installe comme "docker compose")
 ln -sf /usr/libexec/docker/cli-plugins/docker-compose /usr/local/bin/docker-compose
 
 systemctl enable --now docker

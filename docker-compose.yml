@@ -1,9 +1,7 @@
 # WordPress + Zabbix
-# je mets une base par appli pour pas tout mélanger
 
 services:
 
-  # base de wordpress
   wordpress-db:
     image: mariadb:11
     restart: unless-stopped
@@ -15,7 +13,6 @@ services:
     volumes:
       - wordpress-db:/var/lib/mysql
 
-  # wordpress sur le port 8080
   wordpress:
     image: wordpress:latest
     restart: unless-stopped
@@ -31,7 +28,6 @@ services:
     volumes:
       - wordpress-data:/var/www/html
 
-  # base de zabbix
   zabbix-db:
     image: mariadb:11
     restart: unless-stopped
@@ -43,7 +39,6 @@ services:
     volumes:
       - zabbix-db:/var/lib/mysql
 
-  # serveur zabbix (port 10051 pour les agents)
   zabbix-server:
     image: zabbix/zabbix-server-mysql:alpine-7.0-latest
     restart: unless-stopped
@@ -58,7 +53,6 @@ services:
       MYSQL_PASSWORD: zabbix_password
       MYSQL_ROOT_PASSWORD: root_password
 
-  # interface web de zabbix sur le port 8081
   zabbix-web:
     image: zabbix/zabbix-web-nginx-mysql:alpine-7.0-latest
     restart: unless-stopped
