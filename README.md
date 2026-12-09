@@ -2,19 +2,19 @@
 
 Petit projet pour le TP bilan intermédiaire. Le but est d'installer une VM Debian
 minimaliste, d'y installer Docker avec un script, puis de lancer WordPress et Zabbix
-avec `docker compose` en utilisant le mapping de ports.
+avec `docker-compose` en utilisant le mapping de ports.
 
 ## Prérequis
 
 - Une VM Debian (ici Debian 12) sur Proxmox, avec un accès réseau et un accès root/sudo
-- Docker et docker compose installés (voir plus bas, le script s'en occupe)
+- Docker et docker-compose installés (voir plus bas, le script s'en occupe)
 - Un navigateur pour accéder aux interfaces web
 
 ## Contenu du projet
 
 ```
 .
-├── install_docker.sh      # installe Docker + docker compose
+├── install_docker.sh      # installe docker + docker-compose
 ├── docker-compose.yml     # WordPress + Zabbix
 └── README.md
 ```
@@ -35,20 +35,20 @@ chmod +x install_docker.sh
 sudo ./install_docker.sh
 ```
 
-Le script ajoute le dépôt officiel Docker et installe `docker-ce` ainsi que
-`docker-compose-plugin` (la version la plus récente proposée par le dépôt).
+Le script ajoute le dépôt officiel Docker puis installe `docker-ce`, le plugin compose
+et la commande `docker-compose`.
 
 3. Vérifier que tout est là :
 
 ```bash
-docker --version
-docker compose version
+docker -v
+docker-compose -v
 ```
 
 4. Lancer les conteneurs :
 
 ```bash
-docker compose up -d
+docker-compose up -d
 ```
 
 Le premier démarrage prend un peu de temps : les images sont téléchargées et
@@ -71,17 +71,17 @@ Zabbix, ce qui évite de toucher au port 80 de la machine.
 ## Commandes utiles
 
 ```bash
-docker compose ps                 # état des conteneurs
-docker compose logs -f            # voir les logs en direct
-docker compose logs -f zabbix-server
-docker compose stop               # arrêter
-docker compose down               # supprimer les conteneurs (les volumes restent)
+docker-compose ps                 # état des conteneurs
+docker-compose logs -f            # voir les logs en direct
+docker-compose logs -f zabbix-server
+docker-compose stop               # arrêter
+docker-compose down               # supprimer les conteneurs (les volumes restent)
 ```
 
 Pour repartir de zéro (attention, ça efface les données des bases) :
 
 ```bash
-docker compose down -v
+docker-compose down -v
 ```
 
 ## Fonctionnement
@@ -90,13 +90,13 @@ docker compose down -v
   pour ne pas mélanger les données.
 - `wordpress` et `zabbix-web` ne sont accessibles que via les ports mappés (8080 et 8081).
 - Les données sont stockées dans des volumes Docker nommés, donc elles survivent à un
-  `docker compose down`.
+  `docker-compose down`.
 - `restart: unless-stopped` permet aux conteneurs de remonter au redémarrage de la VM.
 
 ## Dépannage
 
 - Les conteneurs redémarrent en boucle au début : c'est souvent le temps que la base
-  soit prête. Regarder `docker compose logs`.
+  soit prête. Regarder `docker-compose logs`.
 - Port déjà utilisé : changer la partie gauche du mapping dans `docker-compose.yml`
   (par exemple `"8080:80"` → `"9080:80"`).
 - Accès web impossible : vérifier le pare-feu de la VM et que le port est bien écouté

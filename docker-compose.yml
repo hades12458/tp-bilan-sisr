@@ -1,14 +1,11 @@
-# WordPress + Zabbix sur la même VM
-# Chaque service a sa propre base pour rester simple à comprendre
+# WordPress + Zabbix
+# je mets une base par appli pour pas tout mélanger
 
 services:
 
-  # ---------- WordPress ----------
-
-  # Base de données de WordPress
+  # base de wordpress
   wordpress-db:
     image: mariadb:11
-    container_name: wordpress-db
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: wordpress
@@ -18,10 +15,9 @@ services:
     volumes:
       - wordpress-db:/var/lib/mysql
 
-  # Le site WordPress, exposé sur le port 8080
+  # wordpress sur le port 8080
   wordpress:
     image: wordpress:latest
-    container_name: wordpress
     restart: unless-stopped
     depends_on:
       - wordpress-db
@@ -35,12 +31,9 @@ services:
     volumes:
       - wordpress-data:/var/www/html
 
-  # ---------- Zabbix ----------
-
-  # Base de données de Zabbix
+  # base de zabbix
   zabbix-db:
     image: mariadb:11
-    container_name: zabbix-db
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: zabbix
@@ -50,10 +43,9 @@ services:
     volumes:
       - zabbix-db:/var/lib/mysql
 
-  # Le serveur Zabbix (reçoit les données, port 10051 pour les agents)
+  # serveur zabbix (port 10051 pour les agents)
   zabbix-server:
     image: zabbix/zabbix-server-mysql:alpine-7.0-latest
-    container_name: zabbix-server
     restart: unless-stopped
     depends_on:
       - zabbix-db
@@ -66,10 +58,9 @@ services:
       MYSQL_PASSWORD: zabbix_password
       MYSQL_ROOT_PASSWORD: root_password
 
-  # L'interface web de Zabbix, exposée sur le port 8081
+  # interface web de zabbix sur le port 8081
   zabbix-web:
     image: zabbix/zabbix-web-nginx-mysql:alpine-7.0-latest
-    container_name: zabbix-web
     restart: unless-stopped
     depends_on:
       - zabbix-db
