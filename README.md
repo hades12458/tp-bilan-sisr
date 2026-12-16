@@ -214,8 +214,8 @@ zabbix-web      Up (healthy)   0.0.0.0:8081->8080/tcp
 Vérifications :
 
 - `docker -v` / `docker-compose -v` : versions affichées correctement.
-- WordPress : `curl -I http://192.168.20.132:8080` → `302` (redirection vers l'installation).
-- Zabbix web : `curl -I http://192.168.20.132:8081` → `200`.
+- WordPress : `curl -I http://192.168.20.xxx:8080` → `302` (redirection vers l'installation).
+- Zabbix web : `curl -I http://192.168.20.xxx:8081` → `200`.
 - Zabbix server : `docker compose exec zabbix-web curl -s http://localhost:8080/ping` → `{"response":"pong"}`.
 - Base Zabbix : 203 tables importées.
 
